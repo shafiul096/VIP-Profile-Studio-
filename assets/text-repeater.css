@@ -1,10 +1,10 @@
-.vps-repeater-launcher,
-.vps-repeater-panel,
-.vps-repeater-panel * {
+.vps-tools-launcher,
+.vps-tools-panel,
+.vps-tools-panel * {
   box-sizing: border-box;
 }
 
-.vps-repeater-launcher {
+.vps-tools-launcher {
   position: fixed;
   z-index: 9998;
   right: max(20px, env(safe-area-inset-right));
@@ -20,317 +20,408 @@
   box-shadow: 0 12px 36px rgba(37, 99, 235, .38), inset 0 1px rgba(255, 255, 255, .25);
   color: #fff;
   font: 700 14px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: .01em;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
-.vps-repeater-launcher:hover {
+.vps-tools-launcher:hover {
   transform: translateY(-2px);
   box-shadow: 0 16px 42px rgba(37, 99, 235, .48), inset 0 1px rgba(255, 255, 255, .3);
 }
 
-.vps-repeater-launcher:focus-visible,
-.vps-repeater-panel button:focus-visible,
-.vps-repeater-panel input:focus-visible,
-.vps-repeater-panel textarea:focus-visible,
-.vps-repeater-panel select:focus-visible {
-  outline: 3px solid #67e8f9;
-  outline-offset: 3px;
-}
-
-.vps-repeater-launcher span {
-  font-size: 19px;
-}
-
-.vps-repeater-panel {
-  --vps-accent: #a78bfa;
-  --vps-accent-2: #22d3ee;
-  --vps-surface: rgba(15, 20, 38, .96);
-  --vps-input: rgba(255, 255, 255, .065);
+.vps-tools-panel {
+  --tools-accent: #a78bfa;
+  --tools-accent-2: #22d3ee;
+  --tools-surface: rgba(15, 20, 38, .98);
+  --tools-input: rgba(255, 255, 255, .065);
   position: fixed;
   z-index: 9999;
   right: max(20px, env(safe-area-inset-right));
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 62px);
-  width: min(440px, calc(100vw - 32px));
-  max-height: min(760px, calc(100dvh - 100px));
+  display: grid;
+  gap: 13px;
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(850px, calc(100dvh - 100px));
   overflow: auto;
   padding: 22px;
   border: 1px solid rgba(255, 255, 255, .15);
   border-radius: 24px;
   background:
-    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--vps-accent) 24%, transparent), transparent 46%),
-    var(--vps-surface);
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--tools-accent) 20%, transparent), transparent 42%),
+    var(--tools-surface);
   box-shadow: 0 28px 90px rgba(0, 0, 0, .52), inset 0 1px rgba(255, 255, 255, .08);
   color: #f8fafc;
   font: 400 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
   backdrop-filter: blur(24px);
-  animation: vps-repeater-appear .2s ease-out both;
+  animation: vps-tools-appear .2s ease-out both;
 }
 
-.vps-repeater-panel[hidden] {
+.vps-tools-panel[hidden] {
   display: none;
 }
 
-.vps-repeater-panel[data-theme="aurora"] {
-  --vps-accent: #34d399;
-  --vps-accent-2: #22d3ee;
-  --vps-surface: rgba(7, 28, 35, .97);
+.vps-tools-panel[data-theme="aurora"] {
+  --tools-accent: #34d399;
+  --tools-accent-2: #22d3ee;
+  --tools-surface: rgba(7, 28, 35, .98);
 }
 
-.vps-repeater-panel[data-theme="rose"] {
-  --vps-accent: #fb7185;
-  --vps-accent-2: #c084fc;
-  --vps-surface: rgba(38, 17, 33, .97);
+.vps-tools-panel[data-theme="rose"] {
+  --tools-accent: #fb7185;
+  --tools-accent-2: #c084fc;
+  --tools-surface: rgba(38, 17, 33, .98);
 }
 
-.vps-repeater-panel[data-theme="gold"] {
-  --vps-accent: #fbbf24;
-  --vps-accent-2: #f97316;
-  --vps-surface: rgba(36, 27, 15, .97);
+.vps-tools-panel[data-theme="gold"] {
+  --tools-accent: #fbbf24;
+  --tools-accent-2: #f97316;
+  --tools-surface: rgba(36, 27, 15, .98);
 }
 
-.vps-repeater-header,
-.vps-repeater-row,
-.vps-repeater-output-heading,
-.vps-repeater-actions {
+.vps-tools-panel :is(button, input, textarea, select):focus-visible {
+  outline: 3px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+.vps-tools-header,
+.vps-tools-head-actions,
+.vps-tools-row,
+.vps-tools-actions,
+.vps-tools-section-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
-.vps-repeater-header {
+.vps-tools-header {
   align-items: flex-start;
-  margin-bottom: 20px;
+  justify-content: space-between;
 }
 
-.vps-repeater-header h2 {
+.vps-tools-head-actions {
+  align-items: flex-start;
+}
+
+.vps-tools-header h2 {
   margin: 3px 0 2px;
   color: #fff;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 750;
   letter-spacing: -.04em;
 }
 
-.vps-repeater-header p {
+.vps-tools-header p,
+.vps-tools-section-title p {
   margin: 0;
   color: #aab4ca;
-  font-size: 12px;
+  font-size: 11px;
 }
 
-.vps-repeater-eyebrow {
-  color: var(--vps-accent-2);
+.vps-tools-eyebrow {
+  color: var(--tools-accent-2);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .16em;
 }
 
-.vps-repeater-close {
+.vps-tools-head-actions select {
+  width: 82px;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 10px;
+  background: var(--tools-input);
+  color: #e7ebf5;
+  font: 600 10px Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.vps-tools-panel option {
+  background: #101528;
+  color: #f8fafc;
+}
+
+.vps-tools-close {
   display: grid;
   width: 34px;
   height: 34px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 12px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, .07);
   color: #dbe3f3;
-  font-size: 23px;
+  font-size: 22px;
   cursor: pointer;
 }
 
-.vps-repeater-controls {
+.vps-tools-section {
   display: grid;
-  gap: 13px;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .035);
 }
 
-.vps-repeater-field {
+.vps-tools-section-title {
+  align-items: flex-start;
+  margin-bottom: 1px;
+}
+
+.vps-tools-icon {
   display: grid;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--tools-accent) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tools-accent) 12%, transparent);
+  color: var(--tools-accent-2);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.vps-tools-section-title h3 {
+  margin: 0 0 2px;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+}
+
+.vps-tools-field {
+  display: grid;
+  flex: 1;
   min-width: 0;
-  gap: 7px;
+  gap: 5px;
   color: #e7ebf5;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 650;
 }
 
-.vps-repeater-field small {
-  color: #8792a8;
-  font-size: 10px;
+.vps-tools-field small {
+  float: right;
+  color: #8e9ab0;
+  font-size: 9px;
   font-weight: 500;
 }
 
-.vps-repeater-field textarea,
-.vps-repeater-field input,
-.vps-repeater-field select,
-.vps-repeater-output-wrap textarea {
+.vps-tools-field :is(input, textarea, select) {
   width: 100%;
   min-width: 0;
   border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 12px;
-  background: var(--vps-input);
+  border-radius: 10px;
+  background: var(--tools-input);
   color: #f8fafc;
-  font: 500 13px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+  font: 500 12px/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
-.vps-repeater-field textarea,
-.vps-repeater-output-wrap textarea {
-  padding: 10px 12px;
+.vps-tools-field :is(input, select) {
+  height: 38px;
+  padding: 0 9px;
+}
+
+.vps-tools-field textarea {
+  min-height: 56px;
+  padding: 8px 10px;
   resize: vertical;
 }
 
-.vps-repeater-field input,
-.vps-repeater-field select {
-  height: 42px;
-  padding: 0 11px;
+.vps-tools-field textarea[readonly] {
+  background: rgba(0, 0, 0, .2);
+  color: #e2e8f0;
+  font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.vps-repeater-field select option {
-  background: #101528;
-  color: #f8fafc;
+.vps-tools-field :is(input, textarea)::placeholder {
+  color: #778399;
 }
 
-.vps-repeater-field textarea::placeholder,
-.vps-repeater-output-wrap textarea::placeholder {
-  color: #737f96;
-}
-
-.vps-repeater-row {
+.vps-tools-row {
   align-items: flex-end;
 }
 
-.vps-repeater-count {
-  width: 38%;
+.vps-style-selectors {
+  gap: 7px;
 }
 
-.vps-repeater-separator {
-  flex: 1;
+.vps-style-selectors .vps-tools-field {
+  flex: 1 1 0;
 }
 
-.vps-repeater-presets {
+.vps-style-preview {
+  display: grid;
+  min-height: 80px;
+  align-content: center;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--tools-accent) 28%, transparent);
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 0 100%, color-mix(in srgb, var(--tools-accent-2) 12%, transparent), transparent 60%), rgba(0, 0, 0, .2);
+  text-align: center;
+}
+
+.vps-style-preview > span {
+  color: var(--tools-accent-2);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.vps-style-preview output {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.vps-tools-actions {
+  flex-wrap: wrap;
+}
+
+.vps-tools-panel button:not(.vps-tools-launcher) {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .06);
+  color: #e8eaff;
+  font: 650 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease, border-color .15s ease;
+}
+
+.vps-tools-panel button:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--tools-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--tools-accent) 13%, transparent);
+}
+
+.vps-tools-panel .vps-tools-primary {
+  border-color: transparent;
+  background: linear-gradient(110deg, var(--tools-accent), var(--tools-accent-2));
+  color: #111827;
+}
+
+.vps-tools-count,
+.vps-tools-footer {
+  margin: -4px 0 0;
+  color: #8792a8;
+  font-size: 9px;
+}
+
+.vps-tools-quick-counts {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: -3px;
+  gap: 6px;
 }
 
-.vps-repeater-presets button {
-  min-width: 48px;
-  padding: 6px 9px;
-  border: 1px solid color-mix(in srgb, var(--vps-accent) 34%, transparent);
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--vps-accent) 10%, transparent);
-  color: #e8eaff;
-  font: 650 11px Inter, ui-sans-serif, system-ui, sans-serif;
-  cursor: pointer;
-  transition: background .15s ease, transform .15s ease;
+.vps-tools-quick-counts button {
+  min-width: 44px;
+  padding: 6px 8px !important;
+  border-color: color-mix(in srgb, var(--tools-accent) 30%, transparent) !important;
 }
 
-.vps-repeater-presets button:hover {
-  transform: translateY(-1px);
-  background: color-mix(in srgb, var(--vps-accent) 24%, transparent);
+.vps-tools-quick-counts span {
+  color: #8792a8;
+  font-size: 9px;
 }
 
-.vps-repeater-presets span {
-  margin-left: 2px;
-  color: #8590a5;
-  font-size: 10px;
+.vps-text-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
 }
 
-.vps-repeater-output-wrap {
-  margin-top: 17px;
+.vps-tools-panel .vps-text-tool-grid button {
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 3px;
+  font-size: 9px;
 }
 
-.vps-repeater-output-heading {
-  margin-bottom: 7px;
-  color: #e7ebf5;
-  font-size: 11px;
-  font-weight: 700;
+.vps-text-decorate > button {
+  flex: 0 0 auto;
 }
 
-.vps-repeater-output-heading [data-field="status"] {
-  color: #96a1b7;
-  font-size: 10px;
-  font-weight: 500;
-  text-align: right;
-}
-
-.vps-repeater-output-wrap textarea {
-  min-height: 120px;
-  max-height: 190px;
+.vps-style-saved {
+  display: grid;
+  gap: 5px;
+  max-height: 112px;
   overflow: auto;
-  background: rgba(0, 0, 0, .2);
-  color: #e2e8f0;
-  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.vps-repeater-message {
-  min-height: 17px;
-  margin: 5px 0 8px;
-  color: var(--vps-accent-2);
-  font-size: 11px;
+.vps-saved-row {
+  display: flex;
+  gap: 5px;
 }
 
-.vps-repeater-actions button {
-  min-height: 41px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, .15);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .08);
-  color: #f1f5f9;
-  font: 700 12px Inter, ui-sans-serif, system-ui, sans-serif;
-  cursor: pointer;
-  transition: filter .15s ease, transform .15s ease;
-}
-
-.vps-repeater-actions button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.15);
-}
-
-.vps-repeater-actions .vps-repeater-copy {
+.vps-tools-panel .vps-saved-style {
   flex: 1;
-  border-color: transparent;
-  background: linear-gradient(110deg, var(--vps-accent), var(--vps-accent-2));
-  color: #101322;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
 }
 
-.vps-repeater-actions button:disabled {
-  opacity: .46;
-  cursor: not-allowed;
+.vps-tools-panel .vps-remove-saved {
+  width: 32px;
+  padding: 5px !important;
+  font-size: 16px;
 }
 
-@keyframes vps-repeater-appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.vps-tools-message {
+  min-height: 15px;
+  margin: 0;
+  color: var(--tools-accent-2);
+  font-size: 10px;
 }
 
-@media (max-width: 480px) {
-  .vps-repeater-panel {
+.vps-tools-footer {
+  margin: -5px 0 0;
+  text-align: center;
+}
+
+@keyframes vps-tools-appear {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 520px) {
+  .vps-tools-panel {
     right: 12px;
-    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 59px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px);
     width: calc(100vw - 24px);
-    max-height: calc(100dvh - 88px);
-    padding: 18px;
-    border-radius: 20px;
+    max-height: calc(100dvh - 84px);
+    gap: 10px;
+    padding: 14px;
+    border-radius: 19px;
   }
 
-  .vps-repeater-launcher {
+  .vps-tools-launcher {
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .vps-tools-section {
+    padding: 11px;
+  }
+
+  .vps-text-tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vps-tools-header h2 {
+    font-size: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vps-repeater-panel,
-  .vps-repeater-launcher,
-  .vps-repeater-panel * {
+  .vps-tools-panel,
+  .vps-tools-panel *,
+  .vps-tools-launcher {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
